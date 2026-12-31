@@ -1,0 +1,11 @@
+import { registerHooks } from "node:module";
+import fs from "node:fs";
+const text = fs.readFileSync(process.env.ARM_TEXT, "utf8").trim();
+const re = /(Tool\.make\("delegate_task", \{\s*description:\s*)"[^\n]*",\n/;
+registerHooks({ load(u, c, n) { const r = n(u, c);
+  if (!u.endsWith("/mcp/toolkits/orchestrator/tools.ts")) return r;
+  const src = String(fs.readFileSync(new URL(u), "utf8"));
+  if (!re.test(src)) throw new Error("no delegate_task description");
+  process.stderr.write("arm text: " + text + "\n");
+  return { format: "module-typescript", shortCircuit: true, source: src.replace(re, (_, a) => a + JSON.stringify(text) + ",\n") };
+} });
