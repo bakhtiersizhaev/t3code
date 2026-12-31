@@ -1,0 +1,1 @@
+E2E_KIND=plain,linked E2E_PART=open
