@@ -1,0 +1,1 @@
+E2E_MODE=packaged E2E_PART=first E2E_N=24 E2E_KIND=plain
